@@ -4,12 +4,12 @@ import { Login } from './components/Login';
 import { Dashboard } from './components/Dashboard';
 
 // Create socket with autoConnect disabled so we can add listeners before connecting
-// In production, connect to same origin. In development, connect to localhost:3001
-const SOCKET_URL = process.env.NODE_ENV === 'production'
-    ? window.location.origin
-    : 'http://localhost:3001';
+// REACT_APP_API_URL wins when it is set at build time (the Docker image does this).
+// Otherwise use the same origin in production and localhost:3001 in development.
+const API_URL = process.env.REACT_APP_API_URL
+    || (process.env.NODE_ENV === 'production' ? window.location.origin : 'http://localhost:3001');
 
-export const socket: Socket = io(SOCKET_URL, { autoConnect: false });
+export const socket: Socket = io(API_URL, { autoConnect: false });
 
 export type Platform = 'whatsapp' | 'signal';
 
