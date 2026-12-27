@@ -2,9 +2,9 @@
 <p align="center">WhatsApp & Signal Activity Tracker via RTT Analysis</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-20+-339933?style=flat&logo=node.js&logoColor=white" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/TypeScript-5.0+-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript"/>
-  <img src="https://img.shields.io/badge/React-18+-61DAFB?style=flat&logo=react&logoColor=black" alt="React"/>
+  <img src="https://img.shields.io/badge/Node.js-22.12+-339933?style=flat&logo=node.js&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black" alt="React"/>
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License MIT"/>
 </p>
 
@@ -34,28 +34,19 @@ The web interface shows real-time RTT measurements, device state detection, and 
 
 ```bash
 # Clone repository
-git clone https://github.com/gommzystudio/device-activity-tracker.git
+git clone https://github.com/TheTechNetwork/device-activity-tracker.git
 cd device-activity-tracker
 
-# Install dependencies
+# Install dependencies, also those of the client
 npm install
-cd client && npm install && cd ..
 ```
 
-**Requirements:** Node.js 20+, npm, WhatsApp account
+**Requirements:** Node.js 22.12+, npm, a WhatsApp account, and Docker for the web interface (it starts the Signal API in a container)
 
 ### Production Deployment
 
 **Deploy to Railway (Recommended):**
 
-**🚀 Automated Deployment (GitHub Actions):**
-See [.github/SETUP_GUIDE.md](.github/SETUP_GUIDE.md) for step-by-step setup.
-1. Fork this repository
-2. Create Railway project at [railway.app](https://railway.app)
-3. Add `RAILWAY_TOKEN` to GitHub Secrets
-4. Push to deploy automatically! ✨
-
-**🌐 Manual Deployment:**
 See [RAILWAY_DEPLOYMENT.md](./RAILWAY_DEPLOYMENT.md) for detailed instructions.
 - Railway Dashboard (web-based)
 - Railway CLI (command-line)
@@ -100,6 +91,8 @@ npm run start:server
 # Terminal 2: Start frontend
 npm run start:client
 ```
+
+The client connects to `http://localhost:3001`. To use another backend, set `REACT_APP_API_URL` before you start or build the client.
 
 Open `http://localhost:3000`, scan QR code with WhatsApp, then enter phone number to track (e.g., `491701234567`).
 
@@ -165,6 +158,14 @@ device-activity-tracker/
 ├── client/                # React web interface
 └── package.json
 ```
+
+The client is built with [Vite](https://vite.dev) and tested with [Vitest](https://vitest.dev). In the `client` folder:
+
+- `npm start`: runs it on port 3000
+- `npm test`: runs the tests once
+- `npm run build`: checks the types and writes the production build to `client/build`
+
+`npm run build:all` in the main folder builds the server and the client. The server then serves both with `npm run start:production`.
 
 ## How to Protect Yourself
 

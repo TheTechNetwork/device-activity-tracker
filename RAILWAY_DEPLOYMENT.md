@@ -10,74 +10,24 @@ This guide explains how to deploy the Device Activity Tracker to Railway.
 
 ## Deployment Options
 
-We offer **3 deployment methods** - choose what works best for you:
-1. **GitHub Actions** (Recommended) - Fully automated CI/CD
-2. **Railway Dashboard** - Web-based, one-click deployment
-3. **Railway CLI** - Command-line deployment
+There are two ways to deploy:
+1. **Railway Dashboard** - connect the repository, and Railway deploys every push
+2. **Railway CLI** - deploy from the command line
 
 ---
 
-## Option 1: GitHub Actions (Automated CI/CD) ⭐ RECOMMENDED
-
-Automatically deploy on every push to your branch!
-
-### Setup Steps
-
-1. **Get your Railway Token**
-   ```bash
-   # Install Railway CLI
-   npm i -g @railway/cli
-
-   # Login to Railway
-   railway login
-
-   # Get your token
-   railway whoami --token
-   ```
-   Copy the token that's displayed.
-
-2. **Add Railway Token to GitHub Secrets**
-   - Go to your GitHub repository
-   - Click **Settings** → **Secrets and variables** → **Actions**
-   - Click **New repository secret**
-   - Name: `RAILWAY_TOKEN`
-   - Value: Paste your Railway token
-   - Click **Add secret**
-
-3. **Link Railway Project (First Time Only)**
-   ```bash
-   # In your local repo
-   railway login
-   railway init
-   railway link
-   ```
-
-4. **Push to Deploy**
-   ```bash
-   git push
-   ```
-   GitHub Actions will automatically deploy to Railway! ✨
-
-**What happens automatically:**
-- ✅ Every push triggers deployment
-- ✅ Builds backend and frontend
-- ✅ Deploys to Railway
-- ✅ Check status in GitHub Actions tab
-
----
-
-## Option 2: Deploy via Railway Dashboard
+## Option 1: Deploy via Railway Dashboard
 
 1. **Create a new project on Railway**
    - Go to [railway.app](https://railway.app)
    - Click "New Project"
    - Select "Deploy from GitHub repo"
    - Choose your repository: `TheTechNetwork/device-activity-tracker`
-   - Select the branch: `claude/deploy-cloudflare-workers-Wkmno`
+   - Select the branch: `master`
 
 2. **Railway will automatically detect and deploy**
    - Railway uses the `railway.toml` and `nixpacks.toml` configurations
-   - Build process runs automatically
+   - Build process runs automatically, on Node.js 22
    - Your app will be deployed!
 
 3. **Add a domain (optional)**
@@ -94,7 +44,7 @@ Automatically deploy on every push to your branch!
 
 ---
 
-## Option 3: Deploy via Railway CLI
+## Option 2: Deploy via Railway CLI
 
 ```bash
 # Install Railway CLI
