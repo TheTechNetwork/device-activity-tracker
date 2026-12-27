@@ -12,7 +12,7 @@ export function Login({ connectionState }: LoginProps) {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* WhatsApp Connection */}
-            <div className="flex flex-col items-center justify-center bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+            <div className="flex flex-col items-center justify-center bg-white p-8 rounded-xl shadow-xs border border-gray-200">
                 <div className="flex items-center gap-2 mb-6">
                     <h2 className="text-2xl font-semibold">Connect WhatsApp</h2>
                     {connectionState.whatsapp && (
@@ -43,7 +43,7 @@ export function Login({ connectionState }: LoginProps) {
             </div>
 
             {/* Signal Connection */}
-            <div className="flex flex-col items-center justify-center bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+            <div className="flex flex-col items-center justify-center bg-white p-8 rounded-xl shadow-xs border border-gray-200">
                 <div className="flex items-center gap-2 mb-6">
                     <h2 className="text-2xl font-semibold">Connect Signal</h2>
                     {connectionState.signal && (
