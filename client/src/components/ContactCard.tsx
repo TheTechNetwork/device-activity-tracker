@@ -57,12 +57,12 @@ export function ContactCard({
     const blurredNumber = privacyMode ? displayNumber.replace(/\d/g, '•') : displayNumber;
 
     return (
-        <div className="bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+        <div className="bg-linear-to-br from-white to-gray-50 rounded-xl shadow-lg border border-gray-200 overflow-hidden">
             {/* Header with Stop Button */}
             <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <span className={clsx(
-                        "px-2 py-1 rounded text-xs font-medium flex items-center gap-1",
+                        "px-2 py-1 rounded-sm text-xs font-medium flex items-center gap-1",
                         platform === 'whatsapp' ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"
                     )}>
                         <MessageCircle size={12} />
@@ -81,7 +81,7 @@ export function ContactCard({
             <div className="p-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {/* Status Card */}
-                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center text-center">
+                    <div className="bg-white p-6 rounded-xl shadow-xs border border-gray-200 flex flex-col items-center text-center">
                         <div className="relative mb-4">
                             <div className="w-32 h-32 rounded-full overflow-hidden bg-gray-100 border-4 border-white shadow-md">
                                 {profilePic ? (
@@ -145,7 +145,7 @@ export function ContactCard({
                                                 <span className="text-gray-600">Device {idx + 1}</span>
                                             </div>
                                             <span className={clsx(
-                                                "px-2 py-0.5 rounded text-xs font-medium",
+                                                "px-2 py-0.5 rounded-sm text-xs font-medium",
                                                 device.state === 'OFFLINE' ? "bg-red-100 text-red-700" :
                                                     device.state.includes('Online') ? "bg-green-100 text-green-700" :
                                                         device.state === 'Standby' ? "bg-yellow-100 text-yellow-700" : "bg-gray-100 text-gray-700"
@@ -163,22 +163,22 @@ export function ContactCard({
                     <div className="md:col-span-2 space-y-6">
                         {/* Metrics Grid */}
                         <div className="grid grid-cols-3 gap-4">
-                            <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                            <div className="bg-white p-4 rounded-xl shadow-xs border border-gray-200">
                                 <div className="text-sm text-gray-500 mb-1 flex items-center gap-1"><Activity size={16} /> Current Avg RTT</div>
                                 <div className="text-2xl font-bold text-gray-900">{lastData?.avg.toFixed(0) || '-'} ms</div>
                             </div>
-                            <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                            <div className="bg-white p-4 rounded-xl shadow-xs border border-gray-200">
                                 <div className="text-sm text-gray-500 mb-1">Median (50)</div>
                                 <div className="text-2xl font-bold text-gray-900">{lastData?.median.toFixed(0) || '-'} ms</div>
                             </div>
-                            <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                            <div className="bg-white p-4 rounded-xl shadow-xs border border-gray-200">
                                 <div className="text-sm text-gray-500 mb-1">Threshold</div>
                                 <div className="text-2xl font-bold text-blue-600">{lastData?.threshold.toFixed(0) || '-'} ms</div>
                             </div>
                         </div>
 
                         {/* Chart */}
-                        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 h-[300px]">
+                        <div className="bg-white p-6 rounded-xl shadow-xs border border-gray-200 h-[300px]">
                             <h5 className="text-sm font-medium text-gray-500 mb-4">RTT History & Threshold</h5>
                             <ResponsiveContainer width="100%" height="100%">
                                 <LineChart data={data}>

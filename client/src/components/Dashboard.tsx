@@ -220,7 +220,7 @@ export function Dashboard({ connectionState }: DashboardProps) {
     return (
         <div className="space-y-6">
             {/* Add Contact Form */}
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <div className="bg-white p-6 rounded-xl shadow-xs border border-gray-200">
                 <div className="flex justify-between items-center mb-4">
                     <div className="flex items-center gap-4">
                         <h2 className="text-xl font-semibold text-gray-900">Track Contacts</h2>
@@ -329,7 +329,7 @@ export function Dashboard({ connectionState }: DashboardProps) {
                     <input
                         type="text"
                         placeholder="Enter phone number (e.g. 491701234567)"
-                        className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                        className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                         value={inputNumber}
                         onChange={(e) => setInputNumber(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && handleAdd()}

@@ -6,8 +6,8 @@ import { Dashboard } from './components/Dashboard';
 // Create socket with autoConnect disabled so we can add listeners before connecting
 // REACT_APP_API_URL wins when it is set at build time (the Docker image does this).
 // Otherwise use the same origin in production and localhost:3001 in development.
-const API_URL = process.env.REACT_APP_API_URL
-    || (process.env.NODE_ENV === 'production' ? window.location.origin : 'http://localhost:3001');
+const API_URL = import.meta.env.REACT_APP_API_URL
+    || (import.meta.env.PROD ? window.location.origin : 'http://localhost:3001');
 
 export const socket: Socket = io(API_URL, { autoConnect: false });
 
